@@ -86,11 +86,12 @@
                         A votação deste processo foi concluída. Defina como o processo deve prosseguir.
                     </p>
                     <div class="flex flex-wrap gap-3">
+                        @if($ultimaEtapa->tipo !== \App\Models\Etapa::TIPO_MEDIACAO)
                         <a href="{{ route('processos.proxima-etapa', $processo) }}"
                             class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
                             Definir próxima etapa
                         </a>
-
+                        @endif
                         <form id="form-devolver-secretario-proxima" action="{{ route('processos.devolver-secretario', $processo) }}" method="POST">
                             @csrf
                             @method('PUT')

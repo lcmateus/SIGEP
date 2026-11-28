@@ -197,8 +197,11 @@ class VotacaoService
 
     /**
      * Opcoes permitidas para a proxima etapa, conforme a ultima etapa finalizada.
-     * A Mediacao so pode ser escolhida apos o Procedimento Preliminar.
-     *
+     * Do Juízo de Admissibilidade pode prosseguir para qualquer outra etapa;
+     * Do Procedimento Preliminar pode avançar para Mediação, ACPP ou PAE;
+     * Do ACPP pode avançar para PAE ou Mediação;
+     * Do PAE pode avançar apenas para Mediação.
+     * Não será possível avançar para uma etapa se a etapa atual for a Mediação.
      * @return array<int, string>
      */
     public function opcoesProximaEtapa(Processo $processo): array
@@ -207,6 +210,7 @@ class VotacaoService
 
         $opcoesPorEtapa = [
             Etapa::TIPO_JUIZO => [
+                Etapa::TIPO_MEDIACAO,
                 Etapa::TIPO_PROCEDIMENTO_PRELIMINAR,
                 Etapa::TIPO_ACPP,
                 Etapa::TIPO_PAE,
@@ -216,24 +220,17 @@ class VotacaoService
                 Etapa::TIPO_ACPP,
                 Etapa::TIPO_PAE,
             ],
-            Etapa::TIPO_MEDIACAO => [
-                Etapa::TIPO_ACPP,
-                Etapa::TIPO_PAE,
-            ],
             Etapa::TIPO_ACPP => [
-                Etapa::TIPO_ACPP,
                 Etapa::TIPO_PAE,
+                Etapa::TIPO_MEDIACAO,
             ],
             Etapa::TIPO_PAE => [
-                Etapa::TIPO_ACPP,
-                Etapa::TIPO_PAE,
+                Etapa::TIPO_MEDIACAO,
             ],
+            Etapa::TIPO_MEDIACAO => [],
         ];
 
-        return $opcoesPorEtapa[$ultimaTipo] ?? [
-            Etapa::TIPO_ACPP,
-            Etapa::TIPO_PAE,
-        ];
+        return $opcoesPorEtapa[$ultimaTipo];
     }
 
     /**
