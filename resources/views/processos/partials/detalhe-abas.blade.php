@@ -15,11 +15,11 @@
 <div data-tabs-container="{{ $uid }}">
     <div class="flex gap-1 border-b border-slate-200 mb-4">
         <button type="button" data-tab-btn="{{ $uid }}" data-tab="documentos"
-            class="px-4 py-2 text-sm font-bold rounded-t-lg bg-emerald-600 text-white">
+            class="px-4 py-2 text-sm font-bold rounded-t-lg bg-green-700 text-white transition-colors hover:bg-green-800">
             Documentos
         </button>
         <button type="button" data-tab-btn="{{ $uid }}" data-tab="votacoes"
-            class="px-4 py-2 text-sm font-bold rounded-t-lg text-slate-500 hover:text-emerald-700">
+            class="px-4 py-2 text-sm font-bold rounded-t-lg bg-white text-emerald-700 transition-colors hover:bg-gray-100">
             Histórico de Votações
         </button>
     </div>
@@ -33,7 +33,7 @@
         @endphp
 
         @if(!$processo->etapas->count())
-            <p class="text-sm text-slate-500 py-3">Este processo nao possui etapas registradas.</p>
+            <p class="text-sm text-slate-500 py-3">Este processo não possui etapas registradas.</p>
         @endif
 
         @if($etapaAtual)
@@ -193,7 +193,7 @@
                 <select name="tipo" id="upload-tipo" required
                     class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     <option value="pdf_sei">PDF do SEI</option>
-                    <option value="relatorio_juizo">Relatorio do Juízo</option>
+                    <option value="relatorio_juizo">Relatório do Juízo</option>
                     <option value="relatorio_pp">Relatório do PP</option>
                     <option value="minuta_acpp">Minuta do ACPP</option>
                     <option value="versao_final_acpp">Versão Final do ACPP</option>
@@ -238,11 +238,11 @@
 
             document.querySelectorAll('[data-tabs-container="' + uid + '"] [data-tab-btn]').forEach(function (b) {
                 if (b === btn) {
-                    b.classList.add('bg-emerald-600', 'text-white');
-                    b.classList.remove('text-slate-500');
+                    b.classList.remove('bg-white', 'text-emerald-700', 'hover:bg-gray-100');
+                    b.classList.add('bg-green-700', 'text-white', 'hover:bg-green-800');
                 } else {
-                    b.classList.remove('bg-emerald-600', 'text-white');
-                    b.classList.add('text-slate-500');
+                    b.classList.remove('bg-green-700', 'text-white', 'hover:bg-green-800');
+                    b.classList.add('bg-white', 'text-emerald-700', 'hover:bg-gray-100');
                 }
             });
 
@@ -408,7 +408,7 @@
                 if (row) row.remove();
             })
             .catch(function () {
-                alert('Erro de conexao. Tente novamente.');
+                alert('Erro de conexão. Tente novamente.');
             });
         };
     })();

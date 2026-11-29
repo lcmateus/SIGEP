@@ -69,7 +69,7 @@
                 </button>
 
                 <a href="{{ route('processos.show', $processo) }}"
-                    class="inline-block text-center bg-slate-200 hover:bg-slate-300 text-emerald-900 text-sm font-bold px-5 py-2 rounded-md">
+                    class="inline-block text-center bg-slate-200 hover:bg-slate-300 text-emerald-900 text-sm font-bold px-5 py-2 rounded-xl">
                     Voltar
                 </a>
             </div>
@@ -82,10 +82,10 @@
             <p id="modal-mensagem" class="text-sm text-slate-600 mb-6"></p>
             <div class="flex justify-end gap-3">
                 <button type="button" onclick="fecharConfirmacao()"
-                    class="bg-slate-200 hover:bg-slate-300 text-emerald-900 font-bold py-2 px-4 rounded-lg">
+                    class="bg-slate-200 hover:bg-slate-300 text-emerald-900 font-bold py-2 px-4 rounded-xl">
                     Cancelar
                 </button>
-                <button type="button" id="modal-confirmar" class="font-bold py-2 px-4 rounded-lg text-white"></button>
+                <button type="button" id="modal-confirmar" class="font-bold py-2 px-4 rounded-xl text-white"></button>
             </div>
         </div>
     </div>
@@ -104,7 +104,7 @@
 
                     var btnConfirmar = document.getElementById('modal-confirmar');
                     btnConfirmar.textContent = btn.getAttribute('data-confirm-botao') || 'Confirmar';
-                    btnConfirmar.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg';
+                    btnConfirmar.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-xl';
 
                     var formId = btn.getAttribute('data-confirm-form');
                     formAlvo = formId ? document.getElementById(formId) : null;

@@ -7,7 +7,7 @@
         <div class="flex items-center justify-between mb-5">
             <h3 class="text-sm font-bold text-emerald-700 uppercase">Lista de Processos</h3>
             @if(auth()->user() instanceof \App\Models\UsuarioAdministrador)
-                <a href="{{ route('processos.create') }}" class="bg-emerald-600 text-white font-bold py-2 px-4 rounded-lg">Novo processo</a>
+                <a href="{{ route('processos.create') }}" class="bg-emerald-600 text-white font-bold py-2 px-4 rounded-xl">Novo processo</a>
             @endif
         </div>
 

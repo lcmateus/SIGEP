@@ -10,16 +10,16 @@
                     <h2 class="font-bold text-emerald-900 text-2xl">Processo SEI {{ $processo->numero_sei }}</h2>
                     <p class="text-sm text-slate-600 mt-2">
                         <span class="font-bold text-emerald-900">Relator:</span>
-                        {{ $processo->relator?->nome ?? 'Nao designado' }}
+                        {{ $processo->relator?->nome ?? 'Não designado' }}
                         ·
                         <span class="font-bold text-emerald-900">Secretário(a):</span>
-                        {{ $processo->administrador?->nome ?? 'Nao informado' }}
+                        {{ $processo->administrador?->nome ?? 'Não informado' }}
                         ·
-                        <span class="font-bold text-emerald-900">Presidente da Rodada:</span>
-                        {{ $rodada->presidente?->nome ?? 'Nao informado' }}
+                        <span class="font-bold text-emerald-900">Presidente:</span>
+                        {{ $rodada->presidente?->nome ?? 'Não informado' }}
                     </p>
                     <p class="text-sm text-slate-500 mt-1">
-                        Admissao: {{ $processo->data_admissao?->format('d/m/Y') ?? 'Nao informado' }}
+                        Admissão: {{ $processo->data_admissao?->format('d/m/Y') ?? 'Não informado' }}
                     </p>
                     <p class="text-sm text-slate-500 mt-1">
                         Votação #{{ $rodada->id }}
@@ -28,18 +28,18 @@
                 </div>
 
                 @if($processo->etapa_atual)
-                    <span class="bg-emerald-600 px-5 py-1 rounded-md text-sm font-semibold tracking-wide text-white">
+                    <span class="bg-emerald-600 px-5 py-1 rounded-sm text-sm font-semibold tracking-wide text-white">
                         {{ $processo->etapa_atual->tipo_display }}
                     </span>
                 @else
-                    <span class="bg-slate-400 px-5 py-1 rounded-md text-sm font-semibold tracking-wide text-white">
+                    <span class="bg-slate-400 px-5 py-1 rounded-sm text-sm font-semibold tracking-wide text-white">
                         Sem etapa
                     </span>
                 @endif
             </div>
 
             <div class="mt-6 flex gap-3">
-                <a href="{{ route('votacoes.disponiveis') }}" class="inline-block text-center bg-slate-200 hover:bg-slate-300 text-emerald-900 text-sm font-bold px-5 py-2 rounded-md">
+                <a href="{{ route('votacoes.disponiveis') }}" class="inline-block text-center bg-slate-500 hover:bg-slate-600 text-white text-sm font-bold px-5 py-2 rounded-xl">
                     Voltar
                 </a>
             </div>
@@ -64,7 +64,7 @@
                             data-confirm-titulo="Registrar voto?"
                             data-confirm-mensagem="Confirmar seu voto: APROVO"
                             data-confirm-botao="Confirmar Aprovo"
-                            class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-lg transition-colors">
+                            class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2.5 px-4 rounded-xl transition-colors">
                             Aprovo
                         </button>
                     </form>
@@ -77,14 +77,14 @@
                             data-confirm-titulo="Registrar voto?"
                             data-confirm-mensagem="Confirmar seu voto: DESAPROVO"
                             data-confirm-botao="Confirmar Desaprovo"
-                            class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-lg transition-colors">
+                            class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-xl transition-colors">
                             Desaprovo
                         </button>
                     </form>
 
                     <div>
                         <button type="button" id="btn-ressalva"
-                            class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2.5 px-4 rounded-lg transition-colors">
+                            class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2.5 px-4 rounded-xl transition-colors">
                             Aprovo, com ressalva
                         </button>
                         <div id="ressalva-area" class="hidden mt-3">
@@ -99,7 +99,7 @@
                                         data-confirm-titulo="Registrar voto?"
                                         data-confirm-mensagem="Confirmar seu voto: APROVO, COM RESSALVA"
                                         data-confirm-botao="Confirmar Voto"
-                                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg text-sm transition-colors">
+                                        class="bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-xl text-sm transition-colors">
                                         Enviar
                                     </button>
                                 </div>
@@ -109,7 +109,7 @@
 
                     <div>
                         <button type="button" id="btn-ressalva-desaprova"
-                            class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 px-4 rounded-lg transition-colors">
+                            class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 px-4 rounded-xl transition-colors">
                             Desaprovo, com ressalva
                         </button>
                         <div id="desaprova-ressalva-area" class="hidden mt-3">
@@ -124,7 +124,7 @@
                                         data-confirm-titulo="Registrar voto?"
                                         data-confirm-mensagem="Confirmar seu voto: DESAPROVO, COM RESSALVA"
                                         data-confirm-botao="Confirmar Voto"
-                                        class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg text-sm transition-colors">
+                                        class="bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded-xl text-sm transition-colors">
                                         Enviar
                                     </button>
                                 </div>
@@ -140,7 +140,7 @@
                             data-confirm-titulo="Registrar voto?"
                             data-confirm-mensagem="Confirmar sua abstenção?"
                             data-confirm-botao="Confirmar abstenção"
-                            class="w-full bg-slate-500 hover:bg-slate-600 text-white font-bold py-2.5 px-4 rounded-lg transition-colors">
+                            class="w-full bg-slate-500 hover:bg-slate-600 text-white font-bold py-2.5 px-4 rounded-xl transition-colors">
                             Abstenho
                         </button>
                     </form>
@@ -155,10 +155,10 @@
             <p id="modal-mensagem" class="text-sm text-slate-600 mb-6"></p>
             <div class="flex justify-end gap-3">
                 <button type="button" onclick="fecharConfirmacao()"
-                    class="bg-slate-200 hover:bg-slate-300 text-emerald-900 font-bold py-2 px-4 rounded-lg">
+                    class="bg-slate-500 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-xl">
                     Cancelar
                 </button>
-                <button type="button" id="modal-confirmar" class="font-bold py-2 px-4 rounded-lg text-white">
+                <button type="button" id="modal-confirmar" class="font-bold py-2 px-4 rounded-xl text-white">
                 </button>
             </div>
         </div>
@@ -176,7 +176,7 @@
                 document.getElementById('modal-mensagem').textContent = btn.getAttribute('data-confirm-mensagem') || 'Deseja continuar?';
                 var btnConfirmar = document.getElementById('modal-confirmar');
                 btnConfirmar.textContent = btn.getAttribute('data-confirm-botao') || 'Confirmar';
-                btnConfirmar.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg';
+                btnConfirmar.className = 'bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-xl';
 
                 var formId = btn.getAttribute('data-confirm-form');
                 formAlvo = formId ? document.getElementById(formId) : null;

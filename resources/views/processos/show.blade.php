@@ -10,25 +10,25 @@
                     <h2 class="font-bold text-emerald-900 text-2xl">Processo SEI {{ $processo->numero_sei }}</h2>
                     <p class="text-sm text-slate-600 mt-2">
                         <span class="font-bold text-emerald-900">Relator:</span>
-                        {{ $processo->relator?->nome ?? 'Nao designado' }}
+                        {{ $processo->relator?->nome ?? 'Não designado' }}
                         ·
                         <span class="font-bold text-emerald-900">Secretário(a):</span>
-                        {{ $processo->administrador?->nome ?? 'Nao informado' }}
+                        {{ $processo->administrador?->nome ?? 'Não informado' }}
                     </p>
                     <p class="text-sm text-slate-500 mt-1">
-                        Admissao: {{ $processo->data_admissao?->format('d/m/Y') ?? 'Nao informado' }}
+                        Admissão: {{ $processo->data_admissao?->format('d/m/Y') ?? 'Não informado' }}
                         @if($processo->data_devolucao)
-                            · Devolucao: {{ $processo->data_devolucao->format('d/m/Y') }}
+                            · Devolução: {{ $processo->data_devolucao->format('d/m/Y') }}
                         @endif
                     </p>
                 </div>
 
                 @if($processo->etapa_atual)
-                    <span class="bg-emerald-600 px-5 py-1 rounded-md text-sm font-semibold tracking-wide text-white">
+                    <span class="bg-emerald-600 px-5 py-1 rounded-sm text-sm font-semibold tracking-wide text-white">
                         {{ $processo->etapa_atual->tipo_display }}
                     </span>
                 @else
-                    <span class="bg-slate-400 px-5 py-1 rounded-md text-sm font-semibold tracking-wide text-white">
+                    <span class="bg-slate-400 px-5 py-1 rounded-sm text-sm font-semibold tracking-wide text-white">
                         Sem etapa
                     </span>
                 @endif
@@ -42,7 +42,7 @@
                         default => route('processos.index'),
                     };
                 @endphp
-                <a href="{{ $rotaVolta }}" class="inline-block text-center bg-slate-200 hover:bg-slate-300 text-emerald-900 text-sm font-bold px-5 py-2 rounded-md">
+                <a href="{{ $rotaVolta }}" class="inline-block text-center bg-slate-200 hover:bg-slate-300 text-emerald-900 text-sm font-bold px-5 py-2 rounded-xl">
                     Voltar
                 </a>
                 @include('processos.partials.acoes-download', ['processo' => $processo])
@@ -88,7 +88,7 @@
                     <div class="flex flex-wrap gap-3">
                         @if($ultimaEtapa->tipo !== \App\Models\Etapa::TIPO_MEDIACAO)
                         <a href="{{ route('processos.proxima-etapa', $processo) }}"
-                            class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                            class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-xl transition-colors">
                             Definir próxima etapa
                         </a>
                         @endif
@@ -101,7 +101,7 @@
                             data-confirm-titulo="Devolver ao(à) Secretário(a)?"
                             data-confirm-mensagem="O processo será devolvido ao(à) Secretário(a)."
                             data-confirm-botao="Sim, devolver"
-                            class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                            class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-xl transition-colors">
                             Devolver ao(à) Secretário(a)
                         </button>
                     </div>
@@ -121,7 +121,7 @@
                             data-confirm-titulo="Devolver ao(à) Secretário(a)?"
                             data-confirm-mensagem="O processo será devolvido ao(à) Secretário(a)."
                             data-confirm-botao="Sim, devolver"
-                            class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                            class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-xl transition-colors">
                             Devolver ao(à) Secretário(a)
                         </button>
 
@@ -134,7 +134,7 @@
                             data-confirm-titulo="Iniciar Votação?"
                             data-confirm-mensagem="A etapa passará para Em Votação e uma rodada de votação será aberta."
                             data-confirm-botao="Sim, Iniciar"
-                            class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                            class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-xl transition-colors">
                             Iniciar Votação
                         </button>
                     </div>
@@ -161,7 +161,7 @@
                             data-confirm-titulo="Devolver ao(à) Relator(a)?"
                             data-confirm-mensagem="O status da etapa voltará para Em Elaboração."
                             data-confirm-botao="Sim, devolver"
-                            class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-lg">
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-xl">
                             Devolver Ao Relator
                         </button>
 
@@ -175,7 +175,7 @@
                             data-confirm-titulo="Arquivar este processo?"
                             data-confirm-mensagem="O processo será arquivado."
                             data-confirm-botao="Sim, arquivar"
-                            class="bg-red-600 hover:bg-red-700 text-white text-sm font-bold px-4 py-2 rounded-lg">
+                            class="bg-red-600 hover:bg-red-700 text-white text-sm font-bold px-4 py-2 rounded-xl">
                             Arquivar
                         </button>
                     </div>
@@ -190,10 +190,10 @@
             <p id="modal-mensagem" class="text-sm text-slate-600 mb-6"></p>
             <div class="flex justify-end gap-3">
                 <button type="button" onclick="fecharConfirmacao()"
-                    class="bg-slate-200 hover:bg-slate-300 text-emerald-900 font-bold py-2 px-4 rounded-lg">
+                    class="bg-slate-200 hover:bg-slate-300 text-emerald-900 font-bold py-2 px-4 rounded-xl">
                     Cancelar
                 </button>
-                <button type="button" id="modal-confirmar" class="font-bold py-2 px-4 rounded-lg text-white">
+                <button type="button" id="modal-confirmar" class="font-bold py-2 px-4 rounded-xl text-white">
                 </button>
             </div>
         </div>
@@ -214,7 +214,7 @@
                 titulo.textContent = btn.getAttribute('data-confirm-titulo') || 'Confirmar';
                 mensagem.textContent = btn.getAttribute('data-confirm-mensagem') || 'Deseja continuar?';
                 btnConfirmar.textContent = btn.getAttribute('data-confirm-botao') || 'Confirmar';
-                btnConfirmar.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg';
+                btnConfirmar.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-xl';
 
                 var formId = btn.getAttribute('data-confirm-form');
                 formAlvo = formId ? document.getElementById(formId) : null;

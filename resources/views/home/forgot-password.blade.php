@@ -31,9 +31,9 @@
                 @error('siape') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
             </div>
 
-            <button type="submit" class="w-full bg-green-700 text-white p-2 rounded font-bold hover:bg-green-800 transition-colors">ENVIAR CÓDIGO</button>
+            <button type="submit" class="w-full bg-green-700 text-white p-2 rounded-xl font-bold hover:bg-green-800 transition-colors cursor-pointer">ENVIAR CÓDIGO</button>
 
-            <p class="text-center text-sm"><a href="{{ route('home') }}" class="text-green-700 font-bold hover:underline">Voltar para login</a></p>
+            <p class="text-center text-sm"><a href="{{ route('home') }}" class="text-green-700 font-bold hover:underline cursor-pointer">Voltar para login</a></p>
         </form>
     </div>
 </body>

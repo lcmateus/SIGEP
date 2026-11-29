@@ -7,7 +7,7 @@
         <div class="flex items-center justify-between mb-5">
             <h3 class="text-sm font-bold text-emerald-700 uppercase">Processos Devolvidos</h3>
             @if(auth()->user() instanceof \App\Models\UsuarioAdministrador)
-                <a href="{{ route('processos.create') }}" class="bg-emerald-600 text-white font-bold py-2 px-4 rounded-lg">Novo processo</a>
+                <a href="{{ route('processos.create') }}" class="bg-emerald-600 text-white font-bold py-2 px-4 rounded-xl">Novo processo</a>
             @endif
         </div>
 
@@ -34,7 +34,7 @@
                         <td class="p-4">{{ $processo->relator?->nome ?? '-' }}</td>
                         <td class="p-4">{{ $etapaDevolvida?->tipo_display ?? '-' }}</td>
                         <td class="p-4">
-                            <a class="text-white bg-blue-600 px-4 py-1 rounded-xl font-bold" href="{{ route('processos.show', $processo) }}">Detalhes</a>
+                            <a class="text-white bg-green-700 hover:bg-green-800 px-4 py-1 rounded-xl font-bold transition-colors" href="{{ route('processos.show', $processo) }}">Detalhes</a>
                         </td>
                     </tr>
                 @empty

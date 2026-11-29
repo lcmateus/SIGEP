@@ -15,7 +15,7 @@
                     <th class="p-4">Processo SEI</th>
                     <th class="p-4">Etapa</th>
                     <th class="p-4">Relator</th>
-                    <th class="p-4">Presidente da Rodada</th>
+                    <th class="p-4">Presidente</th>
                     <th class="p-4">Secretário(a)</th>
                     <th class="p-4">Abertura</th>
                     <th class="p-4">Ações</th>
@@ -36,7 +36,7 @@
                         <td class="p-4">{{ $rodada->data_abertura?->format('d/m/Y H:i') ?? '-' }}</td>
                         <td class="p-4">
                             <a href="{{ route('votacoes.votar', $rodada) }}"
-                                class="inline-block text-white bg-emerald-600 px-4 py-1 rounded-lg font-bold hover:bg-emerald-700 transition-colors">
+                                class="inline-block text-white bg-green-700 px-4 py-1 rounded-xl font-bold hover:bg-green-800 transition-colors">
                                 Votar
                             </a>
                         </td>

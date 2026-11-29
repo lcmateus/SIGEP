@@ -15,7 +15,7 @@
                     <th class="p-4">Processo SEI</th>
                     <th class="p-4">Etapa</th>
                     <th class="p-4">Relator</th>
-                    <th class="p-4">Presidente da Rodada</th>
+                    <th class="p-4">Presidente</th>
                     <th class="p-4">Secretário(a)</th>
                     <th class="p-4">Abertura</th>
                     <th class="p-4">Ações</th>
@@ -36,7 +36,7 @@
                         <td class="p-4">{{ $rodada->data_abertura?->format('d/m/Y H:i') ?? '-' }}</td>
                         <td class="p-4">
                             <button type="button" data-abrir-detalhe="#detalhe-aberta-{{ $loop->index }}"
-                                class="text-white bg-blue-600 px-4 py-1 rounded-lg font-bold hover:bg-blue-700 transition-colors">
+                                class="text-white bg-green-700 hover:bg-green-800 px-4 py-1 rounded-xl font-bold transition-colors">
                                 Detalhes
                             </button>
                         </td>
@@ -59,27 +59,27 @@
                 @if(!$processo)
                     <p class="text-sm text-slate-500 py-3">Processo associado não encontrado.</p>
                     <button type="button" data-fechar-detalhe
-                        class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">X</button>
+                        class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none rounded-xl">X</button>
                 @else
                     <div class="flex items-start justify-between gap-4 mb-5">
                         <div>
                             <h2 class="font-bold text-emerald-900 text-2xl">Processo SEI {{ $processo->numero_sei }}</h2>
                             <p class="text-sm text-slate-600 mt-1">
                                 <span class="font-bold text-emerald-900">Relator:</span>
-                                {{ $processo->relator?->nome ?? 'Nao designado' }}
+                                {{ $processo->relator?->nome ?? 'Não designado' }}
                                 ·
                                 <span class="font-bold text-emerald-900">Secretário(a):</span>
-                                {{ $processo->administrador?->nome ?? 'Nao informado' }}
+                                {{ $processo->administrador?->nome ?? 'Não informado' }}
                                 ·
-                                <span class="font-bold text-emerald-900">Presidente da Rodada:</span>
-                                {{ $rodada->presidente?->nome ?? 'Nao informado' }}
+                                <span class="font-bold text-emerald-900">Presidente:</span>
+                                {{ $rodada->presidente?->nome ?? 'Não informado' }}
                             </p>
                             <p class="text-sm text-slate-500 mt-1">
-                                Admissao: {{ $processo->data_admissao?->format('d/m/Y') ?? 'Nao informado' }}
+                                Admissão: {{ $processo->data_admissao?->format('d/m/Y') ?? 'Não informado' }}
                             </p>
                         </div>
                         <button type="button" data-fechar-detalhe
-                            class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">X</button>
+                            class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none rounded-xl">X</button>
                     </div>
 
                     <div class="mt-6">
@@ -102,7 +102,7 @@
                                 data-titulo="Confirmar alteração?"
                                 data-mensagem="A nova data de encerramento será salva."
                                 data-alvo="form-encerramento-{{ $loop->index }}"
-                                class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                                class="bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-xl transition-colors">
                                 Confirmar
                             </button>
                         </div>
@@ -124,10 +124,10 @@
             <p id="modal-mensagem" class="text-sm text-slate-600 mb-6"></p>
             <div class="flex justify-end gap-3">
                 <button type="button" onclick="fecharConfirmacao()"
-                    class="bg-slate-200 hover:bg-slate-300 text-emerald-900 font-bold py-2 px-4 rounded-lg">
+                    class="bg-slate-700 hover:bg-slate-800 text-white font-bold py-2 px-4 rounded-xl">
                     Cancelar
                 </button>
-                <button type="button" id="modal-confirmar" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg">
+                <button type="button" id="modal-confirmar" class="bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-xl">
                     Confirmar
                 </button>
             </div>

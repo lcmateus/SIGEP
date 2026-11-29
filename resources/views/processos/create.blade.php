@@ -30,7 +30,7 @@
                 <select id="tipo" name="tipo" required
                     class="w-full border border-slate-300 rounded-lg px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 mt-3">
                     <option value="pdf_sei" @selected(old('tipo', 'pdf_sei') === 'pdf_sei')>PDF do SEI</option>
-                    <option value="relatorio_juizo" @selected(old('tipo') === 'relatorio_juizo')>Relatorio do Juízo</option>
+                    <option value="relatorio_juizo" @selected(old('tipo') === 'relatorio_juizo')>Relatório do Juízo</option>
                     <option value="relatorio_pp" @selected(old('tipo') === 'relatorio_pp')>Relatório do PP</option>
                     <option value="minuta_acpp" @selected(old('tipo') === 'minuta_acpp')>Minuta do ACPP</option>
                     <option value="versao_final_acpp" @selected(old('tipo') === 'versao_final_acpp')>Versão Final do ACPP</option>
@@ -50,7 +50,7 @@
 
             <div class="flex items-center justify-between pt-2">
                 <a href="{{ route('processos.index') }}" class="text-slate-500 font-bold hover:text-slate-700 hover:underline">Cancelar</a>
-                <button type="submit" class="bg-emerald-600 text-white px-10 py-3 rounded-lg font-bold text-lg hover:bg-emerald-700 transition-all shadow-md">
+                <button type="submit" class="bg-emerald-600 text-white px-10 py-3 rounded-xl font-bold text-lg hover:bg-emerald-700 transition-all shadow-md">
                     CRIAR PROCESSO
                 </button>
             </div>

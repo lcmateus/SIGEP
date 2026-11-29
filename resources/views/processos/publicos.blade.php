@@ -1,11 +1,11 @@
 @extends('layouts.main_layout', [
-    'titulo' => 'Processos Publicos',
+    'titulo' => 'Processos Públicos',
 ])
 
 @section('content')
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
         <div class="flex items-center justify-between mb-5">
-            <h3 class="text-sm font-bold text-emerald-700 uppercase">Processos Publicos</h3>
+            <h3 class="text-sm font-bold text-emerald-700 uppercase">Processos Públicos</h3>
         </div>
 
         <table class="w-full border-collapse">
@@ -25,14 +25,14 @@
                         <td class="p-4">{{ $processo->etapa_atual?->tipo_display ?? 'Sem etapa' }}</td>
                         <td class="p-4">
                             <button type="button" data-abrir-detalhe="#detalhe-pub-{{ $loop->index }}"
-                                class="text-white bg-blue-600 px-4 py-1 rounded-lg font-bold hover:bg-blue-700 transition-colors">
+                                class="text-white bg-green-700 hover:bg-green-800 px-4 py-1 rounded-xl font-bold transition-colors">
                                 Detalhes
                             </button>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td class="p-4 text-slate-500" colspan="4">Nenhum processo publico.</td>
+                        <td class="p-4 text-slate-500" colspan="4">Nenhum processo público.</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -47,7 +47,7 @@
                         <h2 class="font-bold text-emerald-900 text-2xl">Processo SEI {{ $processo->numero_sei }}</h2>
                         <p class="text-sm text-slate-600 mt-1">
                             <span class="font-bold text-emerald-900">Relator:</span>
-                            {{ $processo->relator?->nome ?? 'Nao designado' }}
+                            {{ $processo->relator?->nome ?? 'Não designado' }}
                             ·
                             <span class="font-bold text-emerald-900">Etapa atual:</span>
                             {{ $processo->etapa_atual ? ($processo->etapa_atual->tipo_display . ' (' . $processo->etapa_atual->status_display . ')') : 'Sem etapa' }}
@@ -60,7 +60,7 @@
                         </div>
                     </div>
                     <button type="button" data-fechar-detalhe
-                        class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">X</button>
+                        class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none rounded-xl">X</button>
                 </div>
 
                 @include('processos.partials.detalhe-abas', [

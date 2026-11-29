@@ -11,7 +11,7 @@
         <table class="w-full border-collapse">
             <thead class="bg-slate-100">
                 <tr class="text-left text-sm text-emerald-700">
-                    <th class="p-4">Numero SEI</th>
+                    <th class="p-4">Número SEI</th>
                     <th class="p-4">Admissão</th>
                     <th class="p-4">Devolução</th>
                     <th class="p-4">Etapa Atual</th>
@@ -26,7 +26,7 @@
                         <td class="p-4">{{ $processo->data_devolucao?->format('d/m/Y') ?? '-' }}</td>
                         <td class="p-4">{{ $processo->etapa_atual?->tipo_display ?? 'Sem etapa' }}</td>
                         <td class="p-4">
-                            <a class="text-white bg-blue-600 px-4 py-1 rounded-xl font-bold" href="{{ route('processos.show', ['processo' => $processo, 'origem' => 'meus']) }}">Detalhes</a>
+                            <a class="text-white bg-green-600 hover:bg-green-800 px-4 py-1 rounded-xl font-bold" href="{{ route('processos.show', ['processo' => $processo, 'origem' => 'meus']) }}">Detalhes</a>
                         </td>
                     </tr>
                 @empty

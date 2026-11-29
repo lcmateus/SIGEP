@@ -14,6 +14,23 @@
     <link rel="manifest" href="/site.webmanifest">
     <title>@yield('titulo', 'SIGEP - Sistema de Gestão da Ética Pública')</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        button[type]:not(:disabled):not([aria-disabled="true"]),
+        a[href]:not([aria-disabled="true"]) {
+            cursor: pointer;
+        }
+
+        button:disabled,
+        button[aria-disabled="true"],
+        a[aria-disabled="true"] {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        a[aria-disabled="true"] {
+            pointer-events: none;
+        }
+    </style>
 </head>
 
 <body class="bg-slate-100 font-sans">

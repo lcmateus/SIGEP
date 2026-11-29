@@ -1,5 +1,5 @@
 @extends('layouts.main_layout', [
-    'titulo' => 'Usuarios',
+    'titulo' => 'Usuários',
 ])
 
 @section('content')
@@ -40,7 +40,7 @@
                                 @if($usuario->isPresidente())
                                     <span class="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">Sim</span>
                                 @else
-                                    <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-500">Nao</span>
+                                    <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-500">Não</span>
                                 @endif
                             </td>
                             <td class="p-4">{{ $usuario->data_ativacao ? 'Ativo' : 'Pendente' }}</td>
@@ -56,7 +56,7 @@
                                                 data-confirm-botao="Aprovar"
                                                 data-confirm-cor="emerald"
                                                 data-confirm-form="form-aprovar-{{ $usuario->siape }}"
-                                                class="border border-emerald-500 text-emerald-600 px-3 py-1 rounded-lg hover:bg-emerald-50">
+                                                class="bg-green-700 text-white px-3 py-1 rounded-xl hover:bg-green-800">
                                                 Aprovar
                                             </button>
                                         </form>
@@ -66,11 +66,11 @@
                                             @method('PATCH')
                                             <button type="button"
                                                 data-confirm-titulo="Eleger presidente"
-                                                data-confirm-mensagem="Deseja eleger {{ $usuario->nome }} como presidente? O presidente atual sera substituido."
+                                                data-confirm-mensagem="Deseja eleger {{ $usuario->nome }} como presidente? O presidente atual será substituído."
                                                 data-confirm-botao="Eleger"
                                                 data-confirm-cor="emerald"
                                                 data-confirm-form="form-presidente-{{ $usuario->siape }}"
-                                                class="border border-emerald-500 text-emerald-600 px-3 py-1 rounded-lg hover:bg-emerald-50">
+                                                class="bg-green-700 text-white px-3 py-1 rounded-xl hover:bg-green-800">
                                                 Eleger presidente
                                             </button>
                                         </form>
@@ -84,7 +84,7 @@
                                             data-confirm-botao="Excluir"
                                             data-confirm-cor="red"
                                             data-confirm-form="form-excluir-{{ $usuario->siape }}"
-                                            class="border border-red-500 text-red-500 px-3 py-1 rounded-lg hover:bg-red-50">
+                                            class="bg-red-700 text-white px-3 py-1 rounded-xl hover:bg-red-800">
                                             Excluir
                                         </button>
                                     </form>
@@ -93,7 +93,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td class="p-4 text-slate-500" colspan="6">Nenhum usuario cadastrado.</td>
+                        <td class="p-4 text-slate-500" colspan="6">Nenhum usuário cadastrado.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -107,10 +107,10 @@
             <p id="modal-mensagem" class="text-sm text-slate-600 mb-6"></p>
             <div class="flex justify-end gap-3">
                 <button type="button" onclick="fecharConfirmacao()"
-                    class="bg-slate-200 hover:bg-slate-300 text-emerald-900 font-bold py-2 px-4 rounded-lg">
+                    class="bg-slate-700 hover:bg-slate-800 text-white font-bold py-2 px-4 rounded-xl">
                     Cancelar
                 </button>
-                <button type="button" id="modal-confirmar" class="font-bold py-2 px-4 rounded-lg text-white">
+                <button type="button" id="modal-confirmar" class="font-bold py-2 px-4 rounded-xl text-white">
                 </button>
             </div>
         </div>
@@ -134,8 +134,8 @@
 
                 var cor = btn.getAttribute('data-confirm-cor') || 'emerald';
                 btnConfirmar.className = cor === 'red'
-                    ? 'bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg'
-                    : 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg';
+                    ? 'bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded-lg'
+                    : 'bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-lg';
 
                 var formId = btn.getAttribute('data-confirm-form');
                 formAlvo = formId ? document.getElementById(formId) : null;

@@ -16,7 +16,7 @@
             <p class="text-xs text-slate-500 mt-1">
                 Abertura: {{ $rodada->data_abertura?->format('d/m/Y H:i') ?? '-' }}
                 · Encerramento: {{ $rodada->data_encerramento?->format('d/m/Y H:i') ?? '-' }}
-                · Presidente da Rodada: {{ $rodada->presidente?->nome ?? 'Nao informado' }}
+                · Presidente: {{ $rodada->presidente?->nome ?? 'Não informado' }}
             </p>
         </div>
         <span class="shrink-0 px-3 py-1 rounded-md text-xs font-semibold tracking-wide text-white {{ $badge[0] }}">
